@@ -1,72 +1,152 @@
-# NEON-DODGE
 
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>bata.version REBORN</title>
+<title>NEON DODGE</title>
 <style>
 * { box-sizing: border-box; }
 :root { color-scheme: dark; }
+
 body {
-  margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  padding: 24px 12px; color: #eaf5ff;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  color: #eaf5ff;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(48,76,156,.34), transparent 55%),
     radial-gradient(ellipse at 10% 90%, rgba(126,46,179,.18), transparent 45%),
     #050713;
 }
+
 #game { width: min(1000px, 100vw); padding: 16px; }
+
 h1 {
-  margin: 0 0 18px; text-align: center; color: #e8f7ff; font-size: clamp(25px, 4vw, 38px);
-  font-weight: 900; letter-spacing: .22em; text-shadow: 0 0 10px #55cfff, 0 0 30px rgba(65,125,255,.65);
+  margin: 0 0 18px;
+  text-align: center;
+  color: #e8f7ff;
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: .22em;
+  text-shadow: 0 0 10px #55cfff, 0 0 30px rgba(65,125,255,.65);
 }
+
 #hud {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 13px;
-  margin-bottom: 12px; border: 1px solid rgba(112,174,255,.35); border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(112,174,255,.35);
+  border-radius: 14px;
   background: linear-gradient(135deg, rgba(19,31,65,.94), rgba(10,16,38,.94));
   box-shadow: 0 8px 30px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.06);
 }
+
 #hud span {
-  display: flex; flex-direction: column; gap: 4px; padding: 5px 9px;
-  color: #8fa9d7; font-size: 10px; font-weight: 800; letter-spacing: .16em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 9px;
+  color: #8fa9d7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
 }
-#hud b { color: #f0f7ff; font-size: clamp(14px, 2vw, 18px); letter-spacing: .04em; }
-#hud span:last-child b { color: #ffd77a; text-shadow: 0 0 12px rgba(255,193,82,.5); }
+
+#hud b {
+  color: #f0f7ff;
+  font-size: clamp(14px, 2vw, 18px);
+  letter-spacing: .04em;
+}
+
+#hud span:last-child b {
+  color: #ffd77a;
+  text-shadow: 0 0 12px rgba(255,193,82,.5);
+}
+
 canvas {
-  display: block; width: 100%; height: auto; border: 1px solid rgba(103,174,255,.7);
-  border-radius: 12px; background: #080d22;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(103,174,255,.7);
+  border-radius: 12px;
+  background: #080d22;
   box-shadow: 0 0 0 4px rgba(45,82,155,.13), 0 18px 55px rgba(0,0,0,.55), 0 0 35px rgba(53,125,255,.15);
 }
+
 #status {
-  margin-top: 12px; text-align: center; padding: 11px 14px; border-radius: 10px;
-  color: #a9c8ee; background: rgba(17,27,57,.72); border: 1px solid rgba(105,153,220,.2);
-  font-size: 12px; font-weight: 700; letter-spacing: .12em;
+  margin-top: 12px;
+  text-align: center;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #a9c8ee;
+  background: rgba(17,27,57,.72);
+  border: 1px solid rgba(105,153,220,.2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
 }
+
 #overlay {
-  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 5;
-  padding: 18px; background: rgba(3,6,18,.78); backdrop-filter: blur(12px);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  padding: 18px;
+  background: rgba(3,6,18,.78);
+  backdrop-filter: blur(12px);
 }
+
 .panel {
-  width: min(440px, 92vw); text-align: center; padding: 36px 32px;
-  border: 1px solid rgba(120,192,255,.55); border-radius: 22px;
+  width: min(440px, 92vw);
+  text-align: center;
+  padding: 36px 32px;
+  border: 1px solid rgba(120,192,255,.55);
+  border-radius: 22px;
   background: linear-gradient(145deg, rgba(22,36,78,.98), rgba(9,14,35,.98));
   box-shadow: 0 25px 90px rgba(0,0,0,.65), 0 0 45px rgba(67,133,255,.2), inset 0 1px rgba(255,255,255,.1);
 }
+
 .panel h1 { margin-bottom: 16px; }
 .panel p { color: #d2e5ff; line-height: 1.8; }
+
 button {
-  margin-top: 10px; padding: 14px 32px; border: 0; border-radius: 10px; cursor: pointer;
-  color: #071426; font-size: 14px; font-weight: 900; letter-spacing: .14em;
+  margin-top: 10px;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #071426;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .14em;
   background: linear-gradient(135deg, #8df4ff, #6b9dff);
   box-shadow: 0 6px 24px rgba(78,174,255,.35), inset 0 1px rgba(255,255,255,.8);
   transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
 }
-button:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 10px 30px rgba(78,174,255,.48); }
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 10px 30px rgba(78,174,255,.48);
+}
+
 button:active { transform: translateY(1px) scale(.98); }
-.small { color: #9db7df !important; font-size: 12px; line-height: 1.9; }
+
+.small {
+  color: #9db7df !important;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
 @media (max-width: 560px) {
   #game { padding: 5px; }
   #hud { grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 8px; }
@@ -79,14 +159,17 @@ button:active { transform: translateY(1px) scale(.98); }
 <body>
 <div id="game">
   <h1>NEON DODGE</h1>
+
   <div id="hud">
     <span>TIME <b id="time">03:00</b></span>
     <span>ITEM <b id="item">NONE</b></span>
     <span>LEVEL <b id="level">1</b></span>
     <span>SCORE <b id="score">0</b></span>
   </div>
+
   <canvas id="canvas" width="960" height="600"></canvas>
-  <div id="status">WASD : MOVE | SURVIVE 180 SECONDS</div>
+
+  <div id="status">WASD / ARROW KEYS : MOVE | SURVIVE 180 SECONDS</div>
 </div>
 
 <div id="overlay">
@@ -94,7 +177,7 @@ button:active { transform: translateY(1px) scale(.98); }
     <h1 id="title">NEON DODGE</h1>
     <p id="message">3분 동안 살아남아라!</p>
     <p class="small">
-      WASD : 이동<br>
+      WASD 또는 방향키 : 이동<br>
       화면 사방에서 날아오는 투사체를 피하세요.<br>
       아이템을 획득하면 특별한 능력을 얻습니다.<br><br>
       한 번 맞으면 게임 오버!
@@ -106,20 +189,24 @@ button:active { transform: translateY(1px) scale(.98); }
 <script>
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
+
 ctx.imageSmoothingEnabled = true;
 
 const W = canvas.width;
 const H = canvas.height;
 const $ = id => document.getElementById(id);
+
 const keys = {};
 
 let running = false;
 let lastTime = 0;
 let elapsed = 0;
 let score = 0;
+
 let projectiles = [];
 let particles = [];
 let item = null;
+
 let itemTimer = 0;
 let spawnTimer = 0;
 
@@ -159,23 +246,29 @@ function startGame() {
 
   $("title").textContent = "NEON DODGE";
   $("start").textContent = "RESTART";
+
   running = true;
   lastTime = performance.now();
+
   $("overlay").style.display = "none";
   requestAnimationFrame(loop);
 }
 
 function finishGame(win) {
   if (!running) return;
+
   running = false;
 
   $("title").textContent = win ? "VICTORY!" : "GAME OVER";
+
   $("message").textContent = win
     ? "180초 생존 성공! SCORE: " + Math.floor(score)
     : "투사체에 맞았습니다! SCORE: " + Math.floor(score);
 
   $("start").textContent = "RESTART";
   $("overlay").style.display = "flex";
+
+  Object.keys(keys).forEach(k => keys[k] = false);
 }
 
 function getDifficulty() {
@@ -217,9 +310,7 @@ function spawnProjectile() {
 function spawnItem() {
   if (item || player.effect || player.shield) return;
 
-  const type = itemTypes[
-    Math.floor(Math.random() * itemTypes.length)
-  ];
+  const type = itemTypes[Math.floor(Math.random() * itemTypes.length)];
 
   item = {
     x: 45 + Math.random() * (W - 90),
@@ -270,13 +361,14 @@ function update(dt) {
     return;
   }
 
+  // 플레이어 이동
   let dx = 0;
   let dy = 0;
 
-  if (keys["w"]) dy--;
-  if (keys["s"]) dy++;
-  if (keys["a"]) dx--;
-  if (keys["d"]) dx++;
+  if (keys["w"] || keys["arrowup"]) dy--;
+  if (keys["s"] || keys["arrowdown"]) dy++;
+  if (keys["a"] || keys["arrowleft"]) dx--;
+  if (keys["d"] || keys["arrowright"]) dx++;
 
   if (dx && dy) {
     dx *= Math.SQRT1_2;
@@ -295,6 +387,7 @@ function update(dt) {
   player.x = Math.max(12, Math.min(W - 12, player.x));
   player.y = Math.max(12, Math.min(H - 12, player.y));
 
+  // 아이템 효과
   if (player.effect && player.effect !== "SHIELD") {
     player.effectTime -= dt;
 
@@ -304,13 +397,11 @@ function update(dt) {
     }
   }
 
+  // 투사체 생성
   spawnTimer -= dt;
+
   const difficulty = getDifficulty();
-
-  const intervals = [
-    0.65, 0.50, 0.40, 0.32, 0.27, 0.22
-  ];
-
+  const intervals = [0.65, 0.50, 0.40, 0.32, 0.27, 0.22];
   const interval = intervals[difficulty - 1];
 
   if (spawnTimer <= 0) {
@@ -318,6 +409,7 @@ function update(dt) {
     spawnTimer = interval;
   }
 
+  // 아이템 생성
   itemTimer -= dt;
 
   if (
@@ -330,6 +422,7 @@ function update(dt) {
     itemTimer = 7 + Math.random() * 4;
   }
 
+  // 투사체 업데이트
   const frozen = player.effect === "FREEZE";
   const slowed = player.effect === "SLOW";
 
@@ -342,10 +435,7 @@ function update(dt) {
       p.y += p.vy * factor * dt;
     }
 
-    const distance = Math.hypot(
-      player.x - p.x,
-      player.y - p.y
-    );
+    const distance = Math.hypot(player.x - p.x, player.y - p.y);
 
     if (distance < player.size / 2 + p.radius) {
       if (player.shield) {
@@ -371,8 +461,10 @@ function update(dt) {
 
   collectItem();
 
+  // 파티클
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
+
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     p.life -= dt;
@@ -385,8 +477,8 @@ function update(dt) {
 
 function drawBackground() {
   const t = performance.now() * 0.00015;
-  const bg = ctx.createLinearGradient(0, 0, W, H);
 
+  const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#080f2a");
   bg.addColorStop(.52, "#101735");
   bg.addColorStop(1, "#090b20");
@@ -404,6 +496,7 @@ function drawBackground() {
       : "rgba(151,66,226,.10)");
 
     g.addColorStop(1, "rgba(10,15,40,0)");
+
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   }
@@ -437,6 +530,7 @@ function drawBackground() {
 
     ctx.globalAlpha = pulse;
     ctx.fillStyle = i % 3 === 0 ? "#ff8be8" : "#8edfff";
+
     ctx.beginPath();
     ctx.arc(x, y, i % 8 === 0 ? 1.8 : 1, 0, Math.PI * 2);
     ctx.fill();
@@ -444,7 +538,11 @@ function drawBackground() {
 
   ctx.globalAlpha = 1;
 
-  const vignette = ctx.createRadialGradient(W/2, H/2, 120, W/2, H/2, 650);
+  const vignette = ctx.createRadialGradient(
+    W / 2, H / 2, 120,
+    W / 2, H / 2, 650
+  );
+
   vignette.addColorStop(0, "rgba(0,0,0,0)");
   vignette.addColorStop(1, "rgba(0,0,10,.62)");
 
@@ -453,7 +551,8 @@ function drawBackground() {
 }
 
 function drawPlayer() {
-  const x = player.x, y = player.y;
+  const x = player.x;
+  const y = player.y;
   const bob = Math.sin(performance.now() * .008) * 1.5;
 
   ctx.save();
@@ -461,7 +560,7 @@ function drawPlayer() {
 
   ctx.fillStyle = "rgba(0,0,0,.38)";
   ctx.beginPath();
-  ctx.ellipse(0, 17, 17, 6, 0, 0, Math.PI*2);
+  ctx.ellipse(0, 17, 17, 6, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.shadowBlur = 24;
@@ -472,15 +571,16 @@ function drawPlayer() {
   ctx.lineWidth = 2;
 
   ctx.beginPath();
-  ctx.ellipse(0, 12, 18, 7, 0, 0, Math.PI*2);
+  ctx.ellipse(0, 12, 18, 7, 0, 0, Math.PI * 2);
   ctx.stroke();
 
   if (player.shield) {
     ctx.strokeStyle = "rgba(100,255,190,.8)";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(0, -2, 27, 0, Math.PI*2);
+    ctx.arc(0, -2, 27, 0, Math.PI * 2);
     ctx.stroke();
+
     ctx.fillStyle = "rgba(80,255,190,.07)";
     ctx.fill();
   }
@@ -488,6 +588,7 @@ function drawPlayer() {
   ctx.shadowBlur = 10;
   ctx.shadowColor = "#263c82";
   ctx.fillStyle = "#253b78";
+
   ctx.beginPath();
   ctx.moveTo(-8, -3);
   ctx.lineTo(-13, 12);
@@ -505,52 +606,59 @@ function drawPlayer() {
   ctx.fillStyle = robe;
   ctx.shadowBlur = 8;
   ctx.shadowColor = "#8acfff";
+
   ctx.beginPath();
-  ctx.moveTo(-8,-5);
-  ctx.quadraticCurveTo(-11,3,-8,12);
-  ctx.lineTo(8,12);
-  ctx.quadraticCurveTo(11,3,8,-5);
+  ctx.moveTo(-8, -5);
+  ctx.quadraticCurveTo(-11, 3, -8, 12);
+  ctx.lineTo(8, 12);
+  ctx.quadraticCurveTo(11, 3, 8, -5);
   ctx.closePath();
   ctx.fill();
 
   ctx.fillStyle = "#ffbd68";
   ctx.fillRect(-8, 4, 16, 3);
+
   ctx.fillStyle = "#fff0bd";
   ctx.fillRect(-2, 4, 4, 3);
 
   ctx.shadowBlur = 0;
   ctx.fillStyle = "#f2c9a4";
+
   ctx.beginPath();
   ctx.roundRect(-6, -17, 12, 13, 4);
   ctx.fill();
 
   ctx.fillStyle = "#18213d";
   ctx.fillRect(-5, -12, 10, 3);
+
   ctx.fillStyle = "#71eaff";
   ctx.fillRect(-3, -11, 2, 1);
   ctx.fillRect(2, -11, 2, 1);
 
   ctx.fillStyle = "#293c7b";
+
   ctx.beginPath();
-  ctx.moveTo(-8,-15);
-  ctx.quadraticCurveTo(0,-25,9,-15);
-  ctx.lineTo(7,-12);
-  ctx.lineTo(-7,-12);
+  ctx.moveTo(-8, -15);
+  ctx.quadraticCurveTo(0, -25, 9, -15);
+  ctx.lineTo(7, -12);
+  ctx.lineTo(-7, -12);
   ctx.closePath();
   ctx.fill();
 
   ctx.fillStyle = "#ff668f";
+
   ctx.beginPath();
-  ctx.moveTo(7,-17);
-  ctx.lineTo(15,-13);
-  ctx.lineTo(8,-11);
+  ctx.moveTo(7, -17);
+  ctx.lineTo(15, -13);
+  ctx.lineTo(8, -11);
   ctx.fill();
 
   ctx.strokeStyle = "#d8f4ff";
   ctx.lineWidth = 2;
+
   ctx.beginPath();
-  ctx.moveTo(9,1);
-  ctx.lineTo(15,7);
+  ctx.moveTo(9, 1);
+  ctx.lineTo(15, 7);
   ctx.stroke();
 
   ctx.restore();
@@ -574,21 +682,22 @@ function drawProjectiles() {
     ctx.shadowBlur = 22;
     ctx.shadowColor = "#ff765f";
 
-    const g = ctx.createRadialGradient(-2,-2,1,0,0,9);
+    const g = ctx.createRadialGradient(-2, -2, 1, 0, 0, 9);
     g.addColorStop(0, "#fff8d8");
     g.addColorStop(.35, "#ffd36b");
     g.addColorStop(1, "#ff5b70");
 
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(0,0,7,0,Math.PI*2);
+    ctx.arc(0, 0, 7, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.shadowBlur = 0;
     ctx.strokeStyle = "rgba(255,235,190,.8)";
     ctx.lineWidth = 1;
+
     ctx.beginPath();
-    ctx.arc(0,0,9,0,Math.PI*2);
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.restore();
@@ -604,7 +713,7 @@ function drawItem() {
   ctx.save();
   ctx.translate(item.x, item.y);
   ctx.rotate(t * .65);
-  ctx.scale(pulse,pulse);
+  ctx.scale(pulse, pulse);
 
   ctx.shadowBlur = 28;
   ctx.shadowColor = item.color;
@@ -612,26 +721,26 @@ function drawItem() {
   ctx.globalAlpha = .18;
 
   ctx.beginPath();
-  ctx.arc(0,0,25,0,Math.PI*2);
+  ctx.arc(0, 0, 25, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.globalAlpha = 1;
-  ctx.rotate(Math.PI/4);
+  ctx.rotate(Math.PI / 4);
 
-  const g = ctx.createLinearGradient(-12,-12,12,12);
+  const g = ctx.createLinearGradient(-12, -12, 12, 12);
   g.addColorStop(0, "#ffffff");
   g.addColorStop(.35, item.color);
   g.addColorStop(1, "#536bff");
 
   ctx.fillStyle = g;
-  ctx.fillRect(-10,-10,20,20);
+  ctx.fillRect(-10, -10, 20, 20);
 
   ctx.strokeStyle = "rgba(255,255,255,.9)";
   ctx.lineWidth = 2;
-  ctx.strokeRect(-10,-10,20,20);
+  ctx.strokeRect(-10, -10, 20, 20);
 
   ctx.fillStyle = "#fff";
-  ctx.fillRect(-3,-3,6,6);
+  ctx.fillRect(-3, -3, 6, 6);
 
   ctx.restore();
 }
@@ -639,13 +748,14 @@ function drawItem() {
 function drawParticles() {
   for (const p of particles) {
     ctx.save();
+
     ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2));
     ctx.shadowBlur = 12;
     ctx.shadowColor = p.color;
     ctx.fillStyle = p.color;
 
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 2.5, 0, Math.PI*2);
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -662,8 +772,8 @@ function draw() {
   const remaining = Math.ceil(180 - elapsed);
 
   $("time").textContent =
-    String(Math.floor(remaining / 60)).padStart(2, "0")
-    + ":" +
+    String(Math.floor(remaining / 60)).padStart(2, "0") +
+    ":" +
     String(remaining % 60).padStart(2, "0");
 
   $("level").textContent = getDifficulty();
@@ -680,18 +790,15 @@ function draw() {
       ? "SHIELD ACTIVE - 1 HIT PROTECTED"
       : player.effect
         ? player.effect + " ACTIVE"
-        : "WASD : MOVE | DODGE THE PROJECTILES";
+        : "WASD / ARROW KEYS : MOVE | DODGE THE PROJECTILES";
 }
 
 function loop(now) {
   if (!running) return;
 
-  const dt = Math.min(
-    (now - lastTime) / 1000,
-    0.04
-  );
-
+  const dt = Math.min((now - lastTime) / 1000, 0.04);
   lastTime = now;
+
   update(dt);
 
   if (running) {
@@ -700,28 +807,51 @@ function loop(now) {
   }
 }
 
-// 키보드 조작
-window.addEventListener("keydown", e => {
-  const key = e.key.toLowerCase();
+// 키보드 입력 처리
+// WASD 및 방향키 지원
 
-  if (["w", "a", "s", "d"].includes(key)) {
+const keyMap = {
+  KeyW: "w",
+  KeyA: "a",
+  KeyS: "s",
+  KeyD: "d",
+  ArrowUp: "arrowup",
+  ArrowDown: "arrowdown",
+  ArrowLeft: "arrowleft",
+  ArrowRight: "arrowright"
+};
+
+window.addEventListener("keydown", function(e) {
+  const key = keyMap[e.code];
+
+  if (key) {
     keys[key] = true;
     e.preventDefault();
   }
 });
 
-window.addEventListener("keyup", e => {
-  keys[e.key.toLowerCase()] = false;
+window.addEventListener("keyup", function(e) {
+  const key = keyMap[e.code];
+
+  if (key) {
+    keys[key] = false;
+    e.preventDefault();
+  }
 });
 
-window.addEventListener("blur", () => {
-  Object.keys(keys).forEach(k => keys[k] = false);
+window.addEventListener("blur", function() {
+  Object.keys(keys).forEach(key => {
+    keys[key] = false;
+  });
 });
 
+// 시작 버튼
 $("start").addEventListener("click", startGame);
 
+// 초기 화면
 drawBackground();
 drawPlayer();
+
 </script>
 </body>
 </html>
